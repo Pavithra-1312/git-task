@@ -34,26 +34,51 @@
         input[type="checkbox"] {
             margin-right: 10px;
         }
+
+        .add-box {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 6px 12px;
+            cursor: pointer;
+        }
     </style>
 </head>
 <body>
 
     <h1>Today's Tasks</h1>
 
-    <div class="task-list">
-        <div class="task">
-            <input type="checkbox"> Finish homework
-        </div>
-        <div class="task">
-            <input type="checkbox"> Buy groceries
-        </div>
-        <div class="task">
-            <input type="checkbox"> Drink 2L water
-        </div>
-        <div class="task">
-            <input type="checkbox"> Call a friend
-        </div>
+    <div class="task-list" id="taskList">
+        <div class="task"><input type="checkbox"> Finish homework</div>
+        <div class="task"><input type="checkbox"> Buy groceries</div>
+        <div class="task"><input type="checkbox"> Drink 2L water</div>
+        <div class="task"><input type="checkbox"> Call a friend</div>
     </div>
+
+    <div class="add-box">
+        <input type="text" id="taskInput" placeholder="Add new task..." />
+        <button onclick="addTask()">Add</button>
+    </div>
+
+    <script>
+        function addTask() {
+            const taskText = document.getElementById("taskInput").value;
+            if (taskText.trim() === "") return;
+
+            const taskList = document.getElementById("taskList");
+
+            const newTask = document.createElement("div");
+            newTask.className = "task";
+            newTask.innerHTML = `<input type="checkbox"> ${taskText}`;
+
+            taskList.appendChild(newTask);
+
+            document.getElementById("taskInput").value = "";
+        }
+    </script>
 
 </body>
 </html>
